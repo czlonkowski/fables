@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gemini Advisor"
+  short_description: "Get a compact Gemini 4 Neon second opinion via Antigravity CLI."
+  default_prompt: "Use $gemini-advisor for this task."

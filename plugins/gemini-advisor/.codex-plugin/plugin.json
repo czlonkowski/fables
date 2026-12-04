@@ -1,0 +1,29 @@
+{
+  "name": "gemini-advisor",
+  "version": "0.1.0",
+  "description": "Consult Gemini 4 Neon at consequential decision points for a cross-vendor second opinion, with compact briefs, API-cost-aware reasoning levels, and bounded interactions. Runs through the Antigravity CLI (agy) from Claude Code or Codex, with writes, shell and MCP denied.",
+  "author": {
+    "name": "Romuald Członkowski",
+    "email": "romuald@aiadvisors.pl",
+    "url": "https://aiadvisors.pl/en"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Gemini Advisor",
+    "shortDescription": "Get a compact Gemini 4 Neon second opinion via Antigravity CLI.",
+    "longDescription": "Consult Gemini 4 Neon at consequential decision points for a cross-vendor second opinion, with compact briefs, API-cost-aware reasoning levels, and bounded interactions. Runs through the Antigravity CLI (agy) from Claude Code or Codex, with writes, shell and MCP denied.",
+    "developerName": "Romuald Członkowski",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Use $gemini-advisor for this task."
+  },
+  "homepage": "https://github.com/czlonkowski/fables",
+  "repository": "https://github.com/czlonkowski/fables",
+  "license": "MIT",
+  "keywords": [
+    "gemini",
+    "antigravity",
+    "cost-control",
+    "advisor"
+  ]
+}

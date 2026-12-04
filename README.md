@@ -1,6 +1,6 @@
 # fables
 
-**Advisor and orchestrator protocols for Claude Fable and GPT-6.2 Astra.**
+**Advisor and orchestrator protocols for Claude Fable, GPT-6.2 Astra and Gemini 4 Neon.**
 
 Each plugin is a small fable about using a premium model well, sharing a moral —
 *judgment belongs on the strongest model, tokens belong on the cheapest one that can do
@@ -12,6 +12,7 @@ the leg.* Same economics, opposite directions:
 | [**fable-orchestrator**](#fable-orchestrator-delegate-down) | delegate **down** | Fable 5.2 (or any premium model, e.g. Opus 5.5) | Plan big, execute small: push bulk reading to cheap parallel workers, keep only distilled findings at Fable rates |
 | [**astra-advisor**](#astra-advisor-and-astra-orchestrator) | consult **up** | Codex, or Claude Code with Codex CLI | Buy a compact GPT-6.2 Astra verdict through the host-appropriate route |
 | [**astra-orchestrator**](#astra-advisor-and-astra-orchestrator) | route **deliberately** | GPT-6.2 Astra in Codex | Use Terra 6.1, Sol 6.2 and Luna 6 readers, selectively use Astra, and keep synthesis with the parent |
+| [**gemini-advisor**](#gemini-advisor) | consult **sideways** | Claude Code or Codex, with Antigravity CLI | Buy a cheap cross-vendor Gemini 4 Neon verdict through `agy`, with writes, shell and MCP denied |
 
 Install the Fable plugins in Claude Code:
 
@@ -20,6 +21,54 @@ Install the Fable plugins in Claude Code:
 /plugin install fable-advisor@fables
 /plugin install fable-orchestrator@fables
 ```
+
+---
+
+## gemini-advisor
+
+**A cross-vendor second opinion at API prices.** The parent (Claude Code or Codex)
+writes a compact brief; `scripts/consult.py` runs one Antigravity CLI (`agy`)
+print-mode turn on Gemini 4 Neon and returns a ≤300-word verdict plus token usage
+and an estimated USD cost. Neither host can pin a Gemini model on a native
+sub-agent, so both use the CLI.
+
+| Situation | Model id |
+|---|---|
+| Default consult | `gemini-4-neon-high` |
+| Stuck after 2+ distinct failed fixes, subtle correctness, or the user asks for depth | `gemini-4-neon-xhigh` |
+| Narrow reconciliation follow-up | `gemini-4-neon-medium` |
+| Carbon, Hydrogen, Argon, low levels | only on explicit request |
+
+Why Neon high: with pay-as-you-go billing every thinking token is paid for. On
+Artificial Analysis (checked 2026-12-04) Neon high scores 60, xhigh 62 at ~2.3× the
+output tokens, medium 55 at ~0.5×. Carbon high also scores 60 but at about 2.2× the
+cost and 2.5× the time; Hydrogen xhigh scores 54 and costs slightly more than
+Neon high. The full table and reasoning are in
+[model-choice.md](plugins/gemini-advisor/skills/gemini-advisor/references/model-choice.md).
+
+**Safety.** In print mode `agy`'s default auto-approved a file write and a shell
+command in testing, and `--mode plan` produces a plan artifact instead of an answer.
+The script therefore passes session-only deny rules (`write_file(*)`, `command(*)`,
+`mcp(*)`) through `--settings`: denials go back to the model, which keeps reading
+and answers. It also checks the model id against `agy models` before the paid call
+and never falls back to another model.
+
+**Measured (2026-12-04, agy 1.5.24):** one Neon high consult on the eval-0
+architecture fixture: 33.3k input / 7.4k output tokens (6.4k thinking), $0.21
+estimated, 5.8 minutes, a committed verdict that refined both offered options.
+Every call carries ~14–15k tokens of Antigravity system prompt. Run consults in
+the background. The scenarios in `evals/gemini-advisor.json` are unrun
+specifications.
+
+Use it from Claude Code:
+
+```text
+/plugin install gemini-advisor@fables
+```
+
+Then ask for a Gemini second opinion or invoke `/gemini-advisor:gemini-advisor`. In
+Codex, this checkout exposes `.agents/skills/gemini-advisor`; use `$gemini-advisor`.
+Requires an installed, signed-in `agy` with the Gemini 4 models listed.
 
 ---
 

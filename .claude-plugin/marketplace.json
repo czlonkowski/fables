@@ -6,8 +6,8 @@
     "url": "https://aiadvisors.pl/en"
   },
   "metadata": {
-    "description": "Fable and Astra advisor protocols for Codex and Claude Code, plus native orchestration skills for their respective hosts.",
-    "version": "0.7.0"
+    "description": "Fable, Astra and Gemini advisor protocols for Codex and Claude Code, plus native orchestration skills for their respective hosts.",
+    "version": "0.8.0"
   },
   "plugins": [
     {
@@ -29,6 +29,11 @@
       "name": "astra-orchestrator",
       "source": "./plugins/astra-orchestrator",
       "description": "Coordinate scoped reading with native Terra 6.1, Sol 6.2 and Luna 6 workers, with Astra 6.2 for justified difficult branches. Requires a host with native Codex sub-agents; not supported in Claude Code."
+    },
+    {
+      "name": "gemini-advisor",
+      "source": "./plugins/gemini-advisor",
+      "description": "Consult Gemini 4 Neon at consequential decision points for a cross-vendor second opinion, with compact briefs, API-cost-aware reasoning levels, and bounded interactions. Runs through the Antigravity CLI (agy) from Claude Code or Codex, with writes, shell and MCP denied."
     }
   ]
 }
