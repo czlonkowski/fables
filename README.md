@@ -1,6 +1,6 @@
 # fables
 
-**Advisor and orchestrator protocols for Claude Fable, GPT-6.2 Astra and Gemini 4 Neon.**
+**Advisor and orchestrator protocols for Claude Fable, GPT-6.3 Astra and Gemini 4 Neon.**
 
 Each plugin is a small fable about using a premium model well, sharing a moral —
 *judgment belongs on the strongest model, tokens belong on the cheapest one that can do
@@ -10,8 +10,8 @@ the leg.* Same economics, opposite directions:
 |---|---|---|---|
 | [**fable-advisor**](#fable-advisor-consult-up) | consult **up** | Codex or Claude Code | Buy a compact Fable verdict via Claude CLI or a native Claude agent |
 | [**fable-orchestrator**](#fable-orchestrator-delegate-down) | delegate **down** | Fable 5.2 (or any premium model, e.g. Opus 5.5) | Plan big, execute small: push bulk reading to cheap parallel workers, keep only distilled findings at Fable rates |
-| [**astra-advisor**](#astra-advisor-and-astra-orchestrator) | consult **up** | Codex, or Claude Code with Codex CLI | Buy a compact GPT-6.2 Astra verdict through the host-appropriate route |
-| [**astra-orchestrator**](#astra-advisor-and-astra-orchestrator) | route **deliberately** | GPT-6.2 Astra in Codex | Use Terra 6.1, Sol 6.2 and Luna 6 readers, selectively use Astra, and keep synthesis with the parent |
+| [**astra-advisor**](#astra-advisor-and-astra-orchestrator) | consult **up** | Codex, or Claude Code with Codex CLI | Buy a compact GPT-6.3 Astra verdict through the host-appropriate route |
+| [**astra-orchestrator**](#astra-advisor-and-astra-orchestrator) | route **deliberately** | GPT-6.3 Astra in Codex | Use Terra 6.1, Sol 6.2 and Luna 6 readers, selectively use Astra, and keep synthesis with the parent |
 | [**gemini-advisor**](#gemini-advisor) | consult **sideways** | Claude Code or Codex, with Antigravity CLI | Buy a cheap cross-vendor Gemini 4 Neon verdict through `agy`, with writes, shell and MCP denied |
 
 Install the Fable plugins in Claude Code:
@@ -79,18 +79,19 @@ with explicit GPT model selection and separate runtime routes:
 
 | Skill | In Codex | In Claude Code |
 |---|---|---|
-| `astra-advisor` | Native `gpt-6.2-astra` sub-agent, fresh context, `high` reasoning by default | Authenticated `codex exec --model gpt-6.2-astra`, read-only shell sandbox, ephemeral session |
+| `astra-advisor` | Native `gpt-6.3-astra` sub-agent, fresh context, `high` reasoning by default | Authenticated `codex exec --model gpt-6.3-astra`, read-only shell sandbox, ephemeral session |
 | `astra-orchestrator` | Astra parent with native Terra 6.1 / Sol 6.2 / Luna 6 workers or a justified Astra branch | Not supported; CLI consultation belongs to the advisor |
 
-The Astra advisor model ID was checked against the local Codex catalog and [official OpenAI
-model documentation](https://developers.openai.com/api/docs/models/gpt-6.2-astra) on
-2026-11-19. CLI examples were checked against `codex-cli 0.155.0 --help`; account
+The Astra model ID `gpt-6.3-astra` was confirmed on 2026-12-14 by a successful
+`codex exec` call on `codex-cli 0.177.4`, whose `--help` the CLI examples were also
+checked against ([official OpenAI model
+documentation](https://developers.openai.com/api/docs/models/gpt-6.3-astra)); account
 access must still be available when invoked. A skill does not switch the parent
 model, and a Claude Code agent's model field cannot select a GPT model.
 
 The orchestrator uses Terra 6.1 as the default reader, Sol 6.2 for code analysis,
 interpretation and specialist legal/tax/finance research, Luna 6 for mechanical
-extraction, and Astra 6.2 for justified difficult branches. Terra 6.1 was chosen
+extraction, and Astra 6.3 for justified difficult branches. Terra 6.1 was chosen
 from public benchmarks (2026-11-19): on Vals AI it scores 60.5 on the Vals Index
 and 49.5% on Terminal-Bench 4.0, against Sol 6.2's 66.1 / 60.6% and Luna 6's
 52.3 / 13.6%, at half Sol's token price; it trails Luna on legal and tax research

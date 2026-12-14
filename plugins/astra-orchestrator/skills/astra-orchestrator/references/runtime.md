@@ -1,11 +1,13 @@
 # Running GPT reading workers
 
 Use Codex native sub-agents with Terra 6.1, Sol 6.2 and Luna 6 as the normal
-workers, and Astra 6.2 for justified difficult branches. Check the current native
+workers, and Astra 6.3 for justified difficult branches. Check the current native
 tool's supported model IDs and effort values before spawning. Use `gpt-6-luna`
 for Luna 6, `gpt-6.1-terra` for Terra 6.1, `gpt-6.2-sol` for Sol 6.2 and
-`gpt-6.2-astra` for Astra 6.2 (checked against the Codex CLI 0.155.0 catalog on
-2026-11-19). A catalog entry is not proof of a successful run.
+`gpt-6.3-astra` for Astra 6.3 (worker IDs checked against the Codex CLI 0.155.0
+catalog on 2026-11-19; `gpt-6.3-astra` confirmed by a successful `codex exec` call on
+Codex CLI 0.177.4 on 2026-12-14, not yet as a native sub-agent). A catalog entry is not
+proof of a successful run.
 
 ## Codex native delegation
 
@@ -27,7 +29,7 @@ agent roles that pin older models, such as `azure_luna` or `azure_terra`, when
 selecting Luna 6, Terra 6.1 or Sol 6.2. Before any spawn, an unavailable unpinned
 Luna 6 or Terra 6.1 may be routed to the next available tier with a stated reason, as described in the skill;
 this is not a retry after a failed call. For a justified
-Astra branch, explicitly set `model: "gpt-6.2-astra"` and the selected effort
+Astra branch, explicitly set `model: "gpt-6.3-astra"` and the selected effort
 (`high` is the starting point); do not rely on parent inheritance. State why
 Astra is useful for that branch. A reasoning-gap escalation consumes the brief's
 single retry; access/authentication/quota failures do not trigger model fallback.

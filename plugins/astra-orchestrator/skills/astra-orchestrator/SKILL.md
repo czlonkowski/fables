@@ -1,13 +1,13 @@
 ---
 name: astra-orchestrator
-description: Coordinate substantial fact-finding from an Astra session in Codex using native Terra 6.1, Sol 6.2 and Luna 6 workers, with Astra 6.2 for justified difficult branches. Use for codebase sweeps, log triage, document corpora, research, and coverage checks with independent reading branches. Keep small shared-context work with the parent; bound worker context, verification, and retries. Compact second-opinion verdicts belong to astra-advisor.
+description: Coordinate substantial fact-finding from an Astra session in Codex using native Terra 6.1, Sol 6.2 and Luna 6 workers, with Astra 6.3 for justified difficult branches. Use for codebase sweeps, log triage, document corpora, research, and coverage checks with independent reading branches. Keep small shared-context work with the parent; bound worker context, verification, and retries. Compact second-opinion verdicts belong to astra-advisor.
 ---
 
 # Astra Orchestrator
 
 Keep planning, decisions, and synthesis with the parent. Move substantial,
 extractable reading into smaller worker contexts. This protocol is designed for a
-`gpt-6.2-astra` parent in Codex, using native sub-agents only; invoking a skill does
+`gpt-6.3-astra` parent in Codex, using native sub-agents only; invoking a skill does
 not change the parent model. In Claude Code, this orchestration mode is unavailable;
 the `astra-advisor` sibling provides the Codex CLI consultation route. If running
 on another model, disclose that when relevant and delegate only when the same
@@ -40,7 +40,7 @@ particular model. Do not spawn agents merely to demonstrate this skill.
 | Routine document extraction, log triage, bounded source cross-checks, code reading, visual inputs (PDFs, screenshots, drawings) | `gpt-6.1-terra` | `medium`; `high` when interpretation is needed |
 | Code tracing across modules, debugging analysis, extraction requiring substantial interpretation, or specialist legal, tax, or finance research | `gpt-6.2-sol` | `high` |
 | Bounded Sol branch where extra reasoning is justified by complexity | `gpt-6.2-sol` | `xhigh`, selectively |
-| Difficult independent branch or separately justified evidence review | `gpt-6.2-astra` | `high`, starting point |
+| Difficult independent branch or separately justified evidence review | `gpt-6.3-astra` | `high`, starting point |
 
 Terra 6.1 is the default reader, Sol 6.2 the default analyst, and Luna 6 is
 kept for mechanical work. Terra 6.1 is a strong general model, not only a
@@ -50,7 +50,7 @@ specialist legal, tax, and finance knowledge, where it scores below Luna; route
 that research to Sol. Avoid Terra at `xhigh` or above: its token use rises
 steeply, so a task can cost as much as Sol while scoring lower. Use
 `gpt-6-luna` for Luna 6, `gpt-6.1-terra` for Terra 6.1, `gpt-6.2-sol` for
-Sol 6.2, and `gpt-6.2-astra` for Astra 6.2. 5.6 and earlier 6.x models are
+Sol 6.2, and `gpt-6.3-astra` for Astra 6.3. 5.6 and earlier 6.x models are
 legacy options only for an explicit user request.
 
 Use an Astra worker when a bounded branch needs subtle multi-step reasoning,
