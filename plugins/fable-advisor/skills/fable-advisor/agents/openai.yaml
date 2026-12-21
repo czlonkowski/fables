@@ -1,4 +1,4 @@
 interface:
   display_name: "Fable Advisor"
-  short_description: "Consult Claude Fable from Codex through Claude CLI."
+  short_description: "Consult Claude Opus 5.6 or Fable 5.2 from Codex through Claude CLI."
   default_prompt: "Use $fable-advisor to review this decision before implementation."

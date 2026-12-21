@@ -1,7 +1,7 @@
 {
   "name": "fable-advisor",
-  "description": "Consult Claude Fable at consequential decision points with compact briefs and bounded interactions. Uses a native advisor in Claude Code and claude -p from Codex.",
-  "version": "0.4.1",
+  "description": "Consult a top-tier Claude advisor (Opus 5.6 by default, Fable 5.2 on request) at consequential decision points with compact briefs and bounded interactions. Uses native advisor agents in Claude Code and claude -p from Codex.",
+  "version": "0.5.0",
   "author": {
     "name": "Romuald Członkowski",
     "email": "romuald@aiadvisors.pl",
@@ -12,6 +12,7 @@
   "license": "MIT",
   "keywords": [
     "fable",
+    "opus",
     "advisor",
     "orchestrator",
     "cost-control",

@@ -1,6 +1,6 @@
 {
   "name": "gemini-advisor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Consult Gemini 4 Neon at consequential decision points for a cross-vendor second opinion, with compact briefs, API-cost-aware reasoning levels, and bounded interactions. Runs through the Antigravity CLI (agy) from Claude Code or Codex, with writes, shell and MCP denied.",
   "author": {
     "name": "Romuald Członkowski",

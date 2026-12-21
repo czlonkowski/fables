@@ -1,6 +1,6 @@
 # fables
 
-**Advisor and orchestrator protocols for Claude Fable, GPT-6.3 Astra and Gemini 4 Neon.**
+**Advisor and orchestrator protocols for Claude Opus and Fable, GPT-6.3 Astra and Gemini 4 Neon.**
 
 Each plugin is a small fable about using a premium model well, sharing a moral —
 *judgment belongs on the strongest model, tokens belong on the cheapest one that can do
@@ -8,8 +8,8 @@ the leg.* Same economics, opposite directions:
 
 | Plugin | Direction | For sessions running on | One line |
 |---|---|---|---|
-| [**fable-advisor**](#fable-advisor-consult-up) | consult **up** | Codex or Claude Code | Buy a compact Fable verdict via Claude CLI or a native Claude agent |
-| [**fable-orchestrator**](#fable-orchestrator-delegate-down) | delegate **down** | Fable 5.2 (or any premium model, e.g. Opus 5.5) | Plan big, execute small: push bulk reading to cheap parallel workers, keep only distilled findings at Fable rates |
+| [**fable-advisor**](#fable-advisor-consult-up) | consult **up** | Codex or Claude Code | Buy a compact Opus 5.6 verdict (Fable 5.2 on request) via Claude CLI or a native Claude agent |
+| [**fable-orchestrator**](#fable-orchestrator-delegate-down) | delegate **down** | Opus 5.6, Fable 5.2, or another premium Claude model | Plan big, execute small: push bulk reading to cheap parallel workers, keep only distilled findings at premium rates |
 | [**astra-advisor**](#astra-advisor-and-astra-orchestrator) | consult **up** | Codex, or Claude Code with Codex CLI | Buy a compact GPT-6.3 Astra verdict through the host-appropriate route |
 | [**astra-orchestrator**](#astra-advisor-and-astra-orchestrator) | route **deliberately** | GPT-6.3 Astra in Codex | Use Terra 6.1, Sol 6.2 and Luna 6 readers, selectively use Astra, and keep synthesis with the parent |
 | [**gemini-advisor**](#gemini-advisor) | consult **sideways** | Claude Code or Codex, with Antigravity CLI | Buy a cheap cross-vendor Gemini 4 Neon verdict through `agy`, with writes, shell and MCP denied |
@@ -21,6 +21,39 @@ Install the Fable plugins in Claude Code:
 /plugin install fable-advisor@fables
 /plugin install fable-orchestrator@fables
 ```
+
+### What changed on 2026-12-21 (v0.10.0)
+
+Opus 5.6 and Sonnet 5.6 shipped, and Anthropic's
+[launch charts](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) changed the
+premise of both Fable plugins. The names stay; the routing does not.
+
+| AA Intelligence Index v5.1, score / cost per task | low | medium | high | xhigh | max |
+|---|---|---|---|---|---|
+| Opus 5.6 ($4 / $20 per MTok) | 59 / $1.68 | 59 / $1.91 | 61 / $2.54 | 62 / $3.95 | 65 / $12.38 |
+| Fable 5.2 ($8 / $40) | 51 / $3.74 | 54 / $4.61 | 58 / $10.99 | 59 / $18.26 | 62 / $32.61 |
+| Sonnet 5.6 ($2 / $10) | 46 / $0.63 | 49 / $0.85 | 54 / $1.60 | 57 / $3.11 | 59 / $8.15 |
+
+- **The default advisor is now Opus 5.6 at `xhigh`.** It scores above Fable 5.2 at every
+  matching effort level on all three charts, at half the token price. Ask for Fable by
+  name and you still get Fable.
+- **An Opus 5.6 or Fable 5.2 session consults less.** The advisor is no longer a stronger
+  model there, only a fresh context, so consults are kept for being stuck and for things
+  that are hard to undo once they run.
+- **Workers are routed by model *and* effort.** Sonnet 5.6 at `high` costs about what
+  Opus 5.6 at `low` costs and scores lower, so hard branches go to Opus at `low` instead.
+- **The delegation gate is stricter.** Small or shared corpora stay in one context.
+
+Checked on 2026-12-21 with old and new versions in headless Claude Code 2.1.354 sessions,
+one run each: every routing decision came out as described above. On the same
+architecture task a session cost $0.26 instead of $0.43 with a Sonnet 5.6 parent, and
+$0.28 instead of $0.56 with an Opus 5.6 parent, reaching the same decision. A 1.5 MB code
+sweep cost about the same with both versions ($2.84 and $2.73). Single runs, so treat the
+amounts as indicative.
+
+The numbers were read off the published charts (about 2% accuracy). They are vendor
+benchmarks and do not measure advice quality or bulk reading. All three charts are tabulated in
+[model-choice.md](plugins/fable-advisor/skills/fable-advisor/references/model-choice.md).
 
 ---
 
@@ -177,16 +210,23 @@ specifications, not measured GPT behavioral results.
 
 ## fable-advisor (consult up)
 
-**Use Fable judgment at decisions that are costly to reverse.**
+**Buy a top-tier second opinion at decisions that are costly to reverse.**
 
 The parent can run in Codex or Claude Code. It gathers the evidence, implements,
-and verifies; Fable returns a compact verdict. Both consultation routes use
+and verifies; the advisor returns a compact verdict. Both consultation routes use
 `xhigh` effort by default, with explicit user overrides respected.
 
-| Parent host | Invocation | Model / effort |
+| Parent host | Default | When you ask for Fable |
 |---|---|---|
-| Codex | `claude -p` with a compact briefing on stdin | `claude-fable-5-2`, `--effort xhigh` |
-| Claude Code | Native `fable-advisor` agent | `model: fable`, `effort: xhigh` |
+| Codex | `claude -p --model claude-opus-5-6 --effort xhigh`, briefing on stdin | `--model claude-fable-5-2` |
+| Claude Code | Native `opus-advisor` agent (`claude-opus-5-6`, `effort: xhigh`) | Native `fable-advisor` agent (`fable`, `effort: xhigh`) |
+
+How often it consults depends on the model you are running on:
+
+| Your session | Automatic consults |
+|---|---|
+| Sonnet, Haiku, Opus 5.5 or older, or a GPT model in Codex | All five triggers below |
+| Opus 5.6 or Fable 5.2 | Only when stuck, or before production changes, migrations, client-facing delivery and unattended automation |
 
 ### Why
 
@@ -212,7 +252,7 @@ Skill Installer, or copy it into that project's `.agents/skills/fable-advisor/`.
 It includes its CLI reference and does not require the Claude plugin to be installed.
 
 The [CLI route](plugins/fable-advisor/skills/fable-advisor/references/codex-cli.md)
-uses `claude -p --model claude-fable-5-2 --effort xhigh`, tools disabled, safe mode,
+uses `claude -p --model claude-opus-5-6 --effort xhigh`, tools disabled, safe mode,
 JSON output, and no persisted session. It bounds turns, spend, and runtime, verifies
 success and model metadata, and uses a fresh invocation for a justified follow-up.
 Codex supplies source excerpts because the default advisor cannot open files.
@@ -229,7 +269,8 @@ access. The native agent's `effort` field follows the
 | Component | What it does |
 |---|---|
 | **Skill** `fable-advisor` | The decision protocol: when to consult (and when not to), hard budget caps, the briefing-packet format, how to weigh the advice |
-| **Agent** `fable-advisor` | A Claude Code read-only subagent with `model: fable` and `effort: xhigh`, plus a system prompt that enforces terse, committed verdicts (Verdict → Why → Risks → Would change my mind, ≤300 words) |
+| **Agent** `opus-advisor` | The default: a Claude Code read-only subagent pinned to `claude-opus-5-6` at `effort: xhigh`, plus a system prompt that enforces terse, committed verdicts (Verdict → Why → Risks → Would change my mind, ≤300 words) |
+| **Agent** `fable-advisor` | The same agent on `model: fable`, for explicit Fable requests or a different-model second look |
 
 **Recommended:** add this line to `AGENTS.md` for Codex or `CLAUDE.md` for Claude
 Code to make the consultation rule explicit (the trigger benchmarks below cover
@@ -242,15 +283,16 @@ unattended loop/schedule/routine, or when stuck after 2+ failed fix attempts, co
 the fable-advisor skill first.
 ```
 
-Requirements: authenticated Claude Code with the selected Fable model available.
-The Codex CLI route was smoke-tested with Fable 5.2 on Claude Code 2.1.321; 2.1.310
-and older do not recognize Fable 5.2 (`claude update`).
+Requirements: authenticated Claude Code with the selected model available: 2.1.354 or
+later for Opus 5.6, 2.1.321 or later for Fable 5.2 (`claude update`). The Codex CLI
+route was smoke-tested with both.
 The native agent stays inside Claude Code; Codex invokes the CLI process instead.
 
 ### Making it fire reliably
 
 We benchmarked the skill's triggering on 20 realistic queries (10 should-fire, 10 tricky
-near-miss negatives) across four description variants, ~200 runs on Opus. Result: **zero
+near-miss negatives) across four description variants, ~200 runs on Opus in July 2026,
+before the 0.5.0 description. Result: **zero
 false-fires** in every variant — the skill never triggered on trivial changes, decided
 architectures, or questions *about* Fable — but recall on bare decision prompts plateaued
 around 50–60% regardless of description wording. The cause is structural: Claude Code
@@ -280,15 +322,15 @@ If either is "no", the orchestrator decides on its own.
 5. **Unattended-automation design** — before starting a loop, schedule, or routine
    (`/loop`, `/schedule`, `/goal`, cron-style agents) that runs without a human
    watching. A loop multiplies its design flaws — a bad stop condition or interval
-   fails on *every* iteration — so Fable reviews stop conditions, interval-to-change-rate
+   fails on *every* iteration — so the advisor reviews stop conditions, interval-to-change-rate
    match, per-iteration verification, blast radius, and cost per iteration, once,
    before it runs. (Read-only, easily-cancelled polling doesn't need this.)
 
 **The budget (hard rules):**
-- Default **one** consult per task, hard cap **three** Fable interactions
+- Default **one** consult per task, hard cap **three** advisor interactions, any model
 - Every consult announced to the user in one line before it happens
 - One spawn + at most one reconcile follow-up per question
-- Generation work (code, docs, configs, workflows) never goes to Fable
+- Generation work (code, docs, configs, workflows) never goes to the advisor
 
 **The briefing packet:** decision in the first line, options with a stated leaning, hard
 constraints, curated evidence, ≤5 file pointers the advisor may read narrowly — and an
@@ -298,9 +340,9 @@ explicit answer-format request, because advisor output is the biggest cost drive
 ### What a consult looks like
 
 ```
-Consulting Fable on sync architecture (trigger: costly-to-revert, consult 1/3).
+Consulting Opus 5.6 on sync architecture (trigger: costly-to-revert, consult 1/3).
 
-→ Fable verdict: nightly batch delta sync; per-document webhooks add SharePoint
+→ Opus verdict: nightly batch delta sync; per-document webhooks add SharePoint
   subscription-renewal failure modes your one-person team can't absorb. Revisit if
   freshness requirements drop below 4 hours.
 ```
@@ -310,7 +352,7 @@ Consulting Fable on sync architecture (trigger: costly-to-revert, consult 1/3).
 In the style of the [Claude Code prompt library](https://code.claude.com/docs/en/prompt-library):
 
 ```
-plan how to migrate our API from REST to gRPC — this is hard to undo once services depend on it, so get a Fable verdict on the approach before finalizing
+plan how to migrate our API from REST to gRPC — this is hard to undo once services depend on it, so get a second opinion on the approach before finalizing
 ```
 
 ```
@@ -322,10 +364,10 @@ review my deploy plan for Saturday's production migration and fix anything risky
 ```
 
 ```
-I'm about to turn this on for the weekend: /schedule every 15 min, triage new support tickets and reply automatically. get a Fable review of the loop design first — stop conditions, interval, what could go wrong unattended
+I'm about to turn this on for the weekend: /schedule every 15 min, triage new support tickets and reply automatically. get a second opinion on the loop design first — stop conditions, interval, what could go wrong unattended
 ```
 
-The skill can also trigger without Fable being named when a task hits a costly-to-revert
+The skill can also trigger without an advisor being named when a task hits a costly-to-revert
 decision, a stuck debugging loop, or a pre-production review — but unnamed triggering is
 ~50–60% reliable in our benchmark. For deterministic behavior, use the one-line
 `CLAUDE.md` setup from What's inside.
@@ -338,7 +380,7 @@ consult at all), and a production-migration plan review (should consult before
 finalizing). Runs compare with-skill vs. no-skill orchestrators on consult discipline,
 briefing compactness, and outcome quality.
 
-**Measured results (v0.1, 3 scenarios × with/without skill, Opus orchestrators):**
+**Measured results (v0.1, July 2026, Fable advisor, 3 scenarios × with/without skill, Opus orchestrators):**
 
 - Consult discipline was perfect: exactly **1** consult on each costly-to-revert task,
   **0** on the trivial task. Briefings came in at ~511 words — well under budget — and
@@ -359,61 +401,64 @@ briefing compactness, and outcome quality.
 
 **Plan big, execute small.**
 
-Teaches a session running **on Fable 5.2** (or another premium model such as Opus 5.5)
+Teaches a session running **on Opus 5.6, Fable 5.2**, or another premium Claude model
 to work like the coordinator in
 [Anthropic's plan-big-execute-small cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_plan_big_execute_small.ipynb):
-Fable plans, decomposes, and synthesizes — but never pulls bulk material into its own
-context. Cheap parallel workers (Sonnet/Haiku) do the token-heavy reading in their own
+the premium model plans, decomposes, and synthesizes — but never pulls bulk material into
+its own context. Cheap parallel workers (Sonnet/Haiku) do the token-heavy reading in their own
 context windows and report back distilled findings.
 
 ### Why
 
 Most substantial tasks are two jobs in one: a little judgment and a lot of mechanical
-reading. On a Fable 5.2 session both bill at **$8/$40 per MTok** — 4× Sonnet 5.5, 80×
-Haiku 5.5 (16× for prompts over 100K tokens) — unless the reading is moved. On Opus 5.5 ($4/$20) the gap to Sonnet shrinks
-to 2×, but it's still there. (Prices as of 2026-11.)
+reading. On an Opus 5.6 session both bill at **$4/$20 per MTok** — 2× Sonnet 5.6, 40×
+Haiku 5.5 (8× for prompts over 100K tokens) — unless the reading is moved. On Fable 5.2
+($8/$40) every gap doubles. (Prices as of 2026-12.)
 
 And there's a trap that makes naive delegation useless: **subagents inherit the session
-model.** On a Fable session, an un-pinned `Explore` or `general-purpose` spawn runs on
-Fable too — same reading, same premium rate, plus spawn overhead. The rate split only
+model.** An un-pinned `general-purpose` spawn runs on whatever the session runs on —
+same reading, same premium rate, plus spawn overhead. (`Explore` inherits too, except
+that a Fable session on the Anthropic API or a Claude subscription runs it on Opus.) The rate split only
 exists when workers are explicitly pinned to a cheap model, which is the one mechanical
 habit this skill enforces.
 
-The cookbook measured the split honestly against a rigor-matched solo frontier agent:
-roughly **2.5× cheaper and 3× faster**, with **84–98% of input tokens billed at worker
-rates**. (Their numbers, on web research; we haven't re-measured in Claude Code yet.)
+What to expect: the cookbook measured roughly **2.5× cheaper and 3× faster** on web
+research against a rigor-matched solo frontier agent. Anthropic's later
+[cost guide](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)
+is more sober: about **a third cheaper** at the same score with Opus 5.5 and Sonnet 5.5
+workers when the work exceeds one context window, and no gain when it fits in one. The
+skill's gate follows the second result.
 
 ### What's inside
 
 | Component | What it does |
 |---|---|
 | **Skill** `fable-orchestrator` | The delegation protocol: the delegate-or-read gate, five workload shapes, the worker brief format, model-tier choice, brief granularity, premise verification, and when NOT to split |
-| **Agent** `worker` | A read-only reader (`Read, Grep, Glob, WebFetch, WebSearch`) pinned to `model: sonnet` (override to `haiku` per-spawn) whose system prompt enforces the distilled-report contract: findings with evidence pointers, never raw dumps |
+| **Agent** `worker` | A read-only reader (`Read, Grep, Glob, WebFetch, WebSearch`) pinned to `model: sonnet`, `effort: medium` (override per spawn) whose system prompt enforces the distilled-report contract: findings with evidence pointers, never raw dumps |
 
 **Recommended:** for deterministic firing, add this line to your project or global
 `CLAUDE.md` (same reasoning as the advisor's — Claude under-consults skills for work it
 believes it can do itself, and "just read everything myself" is exactly such work):
 
 ```
-When this session runs on Fable 5.2 or another premium model and a task requires bulk
+When this session runs on Opus 5.6, Fable 5.2 or another premium model and a task requires bulk
 reading — sweeping code, triaging logs, reviewing documents, researching the web —
 consult the fable-orchestrator skill before reading the material yourself.
 ```
 
 Requirements: Claude Code with Sonnet/Haiku available as subagent models (on the Anthropic API the
-`sonnet` alias resolves to Sonnet 5.5 and `haiku` to Haiku 5.5; on Bedrock, Google's Agent
-Platform, and Foundry both resolve to the 4.5 generation unless pinned). Designed for sessions where the
-base model is Fable 5.2; the protocol applies from any premium orchestrator, including
-Opus 5.5.
+`sonnet` alias resolves to Sonnet 5.6 from version 2.1.354 and `haiku` to Haiku 5.5; on
+Bedrock, Google Cloud, Foundry and Claude Platform on AWS `haiku` is still Haiku 4.5
+unless pinned).
 
 ### How it works
 
 **The gate — two questions before any bulk read:**
-1. Is the reading mandatory and voluminous (more than a handful of files or pages)?
+1. Is the reading mandatory and voluminous (roughly 50K+ tokens in independent parts)?
 2. Can a cheap model extract what's needed, or does the judgment live in the raw
    material itself?
 
-Mandatory + voluminous + extractable → fan out. Anything else → Fable reads it itself.
+Mandatory + voluminous + extractable → fan out. Anything else → the coordinator reads it itself.
 
 **The five workload shapes:** codebase sweep · log triage · document review · web
 research · coverage verification (N facts × M sources — the shape the cookbook
@@ -426,21 +471,21 @@ Fewer, bigger briefs: each spawn has a floor cost, and the cookbook found
 over-splitting *raised* the bill.
 
 **The discipline:**
-- `haiku` (Haiku 5.5) for mechanical sweeps and schema-shaped extraction, `sonnet` for reading judgment, never Fable for workers
+- `haiku`/`medium` for mechanical sweeps and schema-shaped extraction, `sonnet`/`medium` for reading judgment, `opus`/`low` for the rare hard branch, never Fable for workers
 - Decisions, plans, and synthesis never delegated down — workers report facts
 - One premise-verification worker when the fan-out rests on an assumed list (the
   cookbook's own run verified 20 facts perfectly against a park list that was wrong)
-- Failed worker → re-assign the brief once; don't quietly read it yourself at 4× the rate
+- Failed worker → re-assign the brief once; don't quietly read it yourself at the premium rate
 - Reports are trusted: no re-reading what a worker read, spot-checks only narrow and
   only for load-bearing surprises
 - The final message tells the user the shape of the run: how many workers, which
-  models, what stayed at Fable rates
+  models, what stayed at premium rates
 
 ### What a fan-out looks like
 
 ```
-Fan-out: 6 workers (4 haiku, 2 sonnet) read ~90 files; only their reports entered
-Fable context. Premise check included (service list verified against docker-compose).
+Fan-out: 6 workers (4 haiku/medium, 2 sonnet/medium) read ~90 files; only their reports
+entered this Opus 5.6 context. Premise check included (service list verified against docker-compose).
 ```
 
 ### Prompts to try
@@ -466,8 +511,7 @@ sweep the monorepo and inventory every call to the OpenAI API with file:line, mo
 We ran the same 20-query trigger benchmark that shaped `fable-advisor` (10 realistic
 bulk-reading tasks that *should* fire, 10 tricky near-misses that shouldn't), 3 probes
 each across 5 description variants. Fable wasn't available as the CLI model at test
-time, so this ran on **Opus 4.8 as a proxy** — read the numbers as indicative, not as
-true Fable behavior.
+time, so this ran on **Opus 4.8 as a proxy** — read the numbers as indicative.
 
 - **Zero false-fires (precision 100%) on every variant.** The skill stayed quiet on all
   ten near-misses — single-file reads, "explain the pattern" questions, a

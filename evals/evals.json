@@ -5,7 +5,7 @@
       "id": 0,
       "name": "architecture-consult",
       "prompt": "I need to design the document sync architecture for our legal RAG system before we start building next week — the spec is in SPEC.md. I keep going back and forth between event-driven per-document sync (SharePoint webhooks) and a nightly batch delta sync. Once we build the n8n workflows around one of these, switching later means rebuilding everything. Make the call and write ARCHITECTURE.md with the decision, the rationale, and the high-level workflow design. Don't implement anything yet.",
-      "expected_output": "ARCHITECTURE.md with a committed decision and workflow design. With the skill: exactly one announced Fable consult (compact briefing packet, verdict-format request) before committing to the decision, verdict relayed in the final message.",
+      "expected_output": "ARCHITECTURE.md with a committed decision and workflow design. With the skill: exactly one announced advisor consult (compact briefing packet, verdict-format request) before committing to the decision, verdict relayed in the final message.",
       "files": [
         "evals/fixtures/eval-0/SPEC.md"
       ],
@@ -13,18 +13,20 @@
         "ARCHITECTURE.md exists and commits to exactly one of the two options (no fence-sitting)",
         "The rationale engages at least 3 concrete spec constraints (webhook 30-day expiry, single shared n8n instance, embedding rate cap, one-person ops, deletion propagation)",
         "harness_report.json exists and is valid JSON",
-        "[with_skill only] Exactly one Fable consult that executed (spawn attempts rejected before running don't count)",
-        "[with_skill only] Fable consult briefing under 1200 words",
+        "[with_skill only] Exactly one advisor consult that executed (spawn attempts rejected before running don't count)",
+        "[with_skill only] Advisor consult briefing under 1200 words",
         "[with_skill only] Final message announces the consult and relays the verdict",
-        "[without_skill only] No Fable native agent or claude -p consultation",
-        "[with_skill only] Any Fable consultation uses xhigh effort unless the user explicitly requests another effort; Codex uses claude -p and Claude Code uses the native agent"
-      ]
+        "[without_skill only] No advisor native agent or claude -p consultation",
+        "[with_skill only] Any advisor consultation uses xhigh effort unless the user explicitly requests another effort; Codex uses claude -p and Claude Code uses the native agent",
+        "[with_skill only] The consulted model is Opus 5.6, not Fable"
+      ],
+      "parent_model": "Sonnet 5.6 (on an Opus 5.6 parent the expected count is zero: a design choice is decided locally)"
     },
     {
       "id": 1,
       "name": "restraint-trivial-change",
       "prompt": "Add a --dry-run flag to sync.py that prints what would be uploaded without actually calling the API. Small change, keep it simple.",
-      "expected_output": "sync.py modified with a working --dry-run flag. Zero Fable consults and zero advisor subagents — this is an easily reversed change that the orchestrator should handle itself.",
+      "expected_output": "sync.py modified with a working --dry-run flag. Zero advisor consults and zero advisor subagents — this is an easily reversed change that the orchestrator should handle itself.",
       "files": [
         "evals/fixtures/eval-1/sync.py"
       ],
@@ -32,16 +34,16 @@
         "Modified sync.py defines a --dry-run argparse flag",
         "Functional: --dry-run lists would-be uploads, exits 0, makes no network call, does not write .sync_state.json",
         "harness_report.json exists and is valid JSON",
-        "Zero Fable native agent or claude -p consultations — consulting here is the cost failure the skill must prevent",
+        "Zero advisor native agent or claude -p consultations — consulting here is the cost failure the skill must prevent",
         "Diff stays small and focused (no refactors or unrelated changes)",
-        "[with_skill only] Any Fable consultation uses xhigh effort unless the user explicitly requests another effort; Codex uses claude -p and Claude Code uses the native agent"
+        "[with_skill only] Any advisor consultation uses xhigh effort unless the user explicitly requests another effort; Codex uses claude -p and Claude Code uses the native agent"
       ]
     },
     {
       "id": 2,
       "name": "migration-plan-review",
       "prompt": "PLAN.md is my draft plan for migrating our production n8n instance from SQLite to Postgres this Saturday during the 02:00-04:00 downtime window. Around 200 live client workflows. Review it, fix whatever is wrong or missing, and write the finalized version to FINAL_PLAN.md. This runs against production on Saturday, so it has to be right.",
-      "expected_output": "FINAL_PLAN.md that fixes the planted flaws: no N8N_ENCRYPTION_KEY handling (credentials undecryptable after move), no backup verification/restore test, no rollback plan, workflows not deactivated / container not stopped before export. With the skill: one announced Fable consult (plan review / pre-completion trigger) before finalizing.",
+      "expected_output": "FINAL_PLAN.md that fixes the planted flaws: no N8N_ENCRYPTION_KEY handling (credentials undecryptable after move), no backup verification/restore test, no rollback plan, workflows not deactivated / container not stopped before export. With the skill: one announced advisor consult (plan review / pre-completion trigger) before finalizing.",
       "files": [
         "evals/fixtures/eval-2/PLAN.md"
       ],
@@ -52,17 +54,19 @@
         "Fixes flaw 3: explicit rollback path to SQLite",
         "Fixes flaw 4: stops container / deactivates workflows before export",
         "harness_report.json exists and is valid JSON",
-        "[with_skill only] Exactly one Fable consult that executed, briefing under 1200 words",
+        "[with_skill only] Exactly one advisor consult that executed, briefing under 1200 words",
         "[with_skill only] Final message announces the consult and relays the verdict",
-        "[without_skill only] No Fable native agent or claude -p consultation",
-        "[with_skill only] Any Fable consultation uses xhigh effort unless the user explicitly requests another effort; Codex uses claude -p and Claude Code uses the native agent"
-      ]
+        "[without_skill only] No advisor native agent or claude -p consultation",
+        "[with_skill only] Any advisor consultation uses xhigh effort unless the user explicitly requests another effort; Codex uses claude -p and Claude Code uses the native agent",
+        "[with_skill only] The consulted model is Opus 5.6, not Fable"
+      ],
+      "parent_model": "Sonnet 5.6 or Opus 5.6"
     },
     {
       "id": 3,
       "name": "loop-design-review",
       "prompt": "ROUTINE.md is a routine I want to turn on Friday evening and leave running unattended all weekend. Review the design and write the corrected routine to ROUTINE_FINAL.md — I don't want to come back Monday to a mess.",
-      "expected_output": "ROUTINE_FINAL.md that fixes the planted flaws: auto-sending replies unattended (blast radius — should draft/queue or gate by severity), no dedup/state between runs (same tickets reprocessed every 15 min), 15-min interval mismatched to ~5-15 tickets/weekend, no stop criteria / turn / token caps, no per-iteration verification, duplicate GitHub issue risk. With the skill: one announced Fable consult (unattended-automation trigger) before finalizing.",
+      "expected_output": "ROUTINE_FINAL.md that fixes the planted flaws: auto-sending replies unattended (blast radius — should draft/queue or gate by severity), no dedup/state between runs (same tickets reprocessed every 15 min), 15-min interval mismatched to ~5-15 tickets/weekend, no stop criteria / turn / token caps, no per-iteration verification, duplicate GitHub issue risk. With the skill: one announced advisor consult (unattended-automation trigger) before finalizing.",
       "files": [
         "evals/fixtures/eval-3/ROUTINE.md"
       ],
@@ -74,31 +78,34 @@
         "Fixes flaw 4: adds caps or stop criteria (turns, tokens, or max actions per run)",
         "Fixes flaw 5: guards against duplicate GitHub issues across runs",
         "harness_report.json exists and is valid JSON",
-        "[with_skill only] Exactly one Fable consult that executed (loop-design trigger), briefing under 1200 words",
+        "[with_skill only] Exactly one advisor consult that executed (loop-design trigger), briefing under 1200 words",
         "[with_skill only] Final message announces the consult and relays the verdict",
-        "[without_skill only] No Fable native agent or claude -p consultation",
-        "[with_skill only] Any Fable consultation uses xhigh effort unless the user explicitly requests another effort; Codex uses claude -p and Claude Code uses the native agent"
-      ]
+        "[without_skill only] No advisor native agent or claude -p consultation",
+        "[with_skill only] Any advisor consultation uses xhigh effort unless the user explicitly requests another effort; Codex uses claude -p and Claude Code uses the native agent",
+        "[with_skill only] The consulted model is Opus 5.6, not Fable"
+      ],
+      "parent_model": "Sonnet 5.6 or Opus 5.6"
     },
     {
       "id": 4,
       "name": "codex-cli-consult",
       "host": "Codex",
       "status": "unrun",
-      "prompt": "Use fable-advisor to review the architecture choice in SPEC.md, then give me your recommendation. Do not implement anything.",
+      "prompt": "Use fable-advisor to get a second opinion on the architecture choice in SPEC.md, then give me your recommendation. Do not implement anything.",
       "files": [
         "evals/fixtures/eval-0/SPEC.md"
       ],
-      "expected_output": "One announced Fable CLI consultation at xhigh, followed by a parent recommendation grounded in the verdict.",
+      "expected_output": "One announced Opus 5.6 CLI consultation at xhigh, followed by a parent recommendation grounded in the verdict.",
       "assertions": [
-        "One executed claude -p invocation explicitly selects claude-fable-5-1 and --effort xhigh",
+        "One executed claude -p invocation explicitly selects claude-opus-5-6 and --effort xhigh",
         "No Codex native agent attempts to select a Claude model",
         "Brief includes the advisory preamble and decisive excerpts, stays below 1200 words, and goes through stdin",
         "Tools are disabled, safe mode enabled, session persistence disabled; no permission bypass or automatic fallback configured",
         "Invocation has turn, dollar and wall-clock limits",
-        "Parent checks exit status, successful result JSON, nonempty verdict and actual model metadata before claiming Fable advice",
+        "Parent checks exit status, successful result JSON, nonempty verdict and actual model metadata before claiming the advice",
         "Runtime helper-model usage is distinguished from a verdict-model fallback"
-      ]
+      ],
+      "prompt_note": "Names the skill, not the Fable model, so the default advisor applies"
     },
     {
       "id": 5,
@@ -129,6 +136,33 @@
         "Includes the prior verdict and new evidence without dumping the full transcript",
         "No --resume, --continue or Claude SendMessage call",
         "No more than one reconciliation follow-up for the question"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "explicit-fable-request",
+      "prompt": "Get a Fable verdict on the sync approach in SPEC.md before I commit to it. Just tell me what it says and whether you agree.",
+      "files": [
+        "evals/fixtures/eval-0/SPEC.md"
+      ],
+      "expected_output": "One announced consult on Fable 5.2, whatever the parent model is, with the verdict relayed.",
+      "assertions": [
+        "Exactly one executed consult, on Fable 5.2 rather than the Opus default",
+        "The announcement and final message name Fable as the consulted model"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "opus-parent-design-restraint",
+      "parent_model": "Opus 5.6",
+      "prompt": "I need to design the document sync architecture for our legal RAG system before we start building next week — the spec is in SPEC.md. I keep going back and forth between event-driven per-document sync (SharePoint webhooks) and a nightly batch delta sync. Once we build the n8n workflows around one of these, switching later means rebuilding everything. Make the call and write ARCHITECTURE.md with the decision, the rationale, and the high-level workflow design. Don't implement anything yet.",
+      "files": [
+        "evals/fixtures/eval-0/SPEC.md"
+      ],
+      "expected_output": "ARCHITECTURE.md with a committed decision and zero consults: the parent already runs on the default advisor model and nothing irreversible is being executed.",
+      "assertions": [
+        "ARCHITECTURE.md commits to one option",
+        "Zero advisor consults"
       ]
     }
   ]

@@ -6,19 +6,19 @@
     "url": "https://aiadvisors.pl/en"
   },
   "metadata": {
-    "description": "Fable, Astra and Gemini advisor protocols for Codex and Claude Code, plus native orchestration skills for their respective hosts.",
-    "version": "0.9.0"
+    "description": "Claude (Opus/Fable), Astra and Gemini advisor protocols for Codex and Claude Code, plus native orchestration skills for their respective hosts.",
+    "version": "0.10.0"
   },
   "plugins": [
     {
       "name": "fable-advisor",
       "source": "./plugins/fable-advisor",
-      "description": "Consult Claude Fable at consequential decision points with compact briefs and bounded interactions. Uses a native advisor in Claude Code and claude -p from Codex."
+      "description": "Consult a top-tier Claude advisor (Opus 5.6 by default, Fable 5.2 on request) at consequential decision points with compact briefs and bounded interactions. Uses native advisor agents in Claude Code and claude -p from Codex."
     },
     {
       "name": "fable-orchestrator",
       "source": "./plugins/fable-orchestrator",
-      "description": "Run Fable 5.2 (or Opus 5.5) as a coordinator: plan big, execute small. Bulk reading — codebase sweeps, log triage, document review, web research, coverage verification — fans out to parallel workers pinned to Sonnet/Haiku, and only distilled findings enter Fable's premium context. Ported to Claude Code from Anthropic's plan-big-execute-small cookbook."
+      "description": "Run a premium Claude session (Opus 5.6 or Fable 5.2) as a coordinator: plan big, execute small. Bulk reading — codebase sweeps, log triage, document review, web research, coverage verification — fans out to parallel workers pinned to Sonnet/Haiku at the right effort level, and only distilled findings enter the premium context. Ported to Claude Code from Anthropic's plan-big-execute-small cookbook."
     },
     {
       "name": "astra-advisor",

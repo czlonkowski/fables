@@ -57,8 +57,12 @@ that resume the conversation reread earlier context at the cached rate.
 
 - Independent lineage: a different model family finds different blind spots
   than the Claude parent. Prefer it when the parent wants a cross-vendor check.
-- Price: roughly 3–4× cheaper per token than Fable, so it is the cheapest
-  premium-tier verdict in this marketplace.
+- Price is no longer a reason on its own. Neon is about 2.7× cheaper per token than Fable
+  5.2, but Opus 5.6 ($4 / $20), the `fable-advisor` default since 2026-12-21, costs less
+  per task for an equal or higher score: on AA Index v5.1 Opus 5.6 at medium scores 59 for
+  about $1.91 and Neon's best level 59 for about $7.51 (read from Anthropic's launch
+  chart). That chart uses a newer index version than the table above, so do not mix the
+  two sets of scores.
 - Context and modality: 1M tokens and image/video/audio input make it the right
   advisor when the evidence is a long spec, a large log, or screenshots/diagrams.
 - Do not stack advisors on one question (Gemini, then Fable, then Astra) unless the

@@ -1,4 +1,4 @@
-# Consult Fable from Codex through Claude CLI
+# Consult Opus or Fable from Codex through Claude CLI
 
 Use this route when the parent runs in Codex. In Claude Code, use the native agent
 route in `SKILL.md`. A Codex native sub-agent cannot select a Claude model; invoking
@@ -6,12 +6,18 @@ route in `SKILL.md`. A Codex native sub-agent cannot select a Claude model; invo
 
 ## Prepare and invoke
 
-Check `claude --version` and `claude --help`. The command below was smoke-tested on
-2026-11-09 with `claude-fable-5-2` on Claude Code 2.1.321 and the existing
-subscription login. Fable 5.2 is not recognized by 2.1.310 or older; run
-`claude update` first. Use `claude-fable-5-2` for an explicit version; `fable`
-is a configurable alias and can change. Honor a user-requested version or provider
-model ID. Do not configure a fallback model for a Fable-only consultation.
+Check `claude --version` and `claude --help`, then pick the model:
+
+| Consult | `--model` | Minimum Claude Code |
+|---|---|---|
+| Default | `claude-opus-5-6` | 2.1.354 |
+| User asked for Fable, or a second Claude model is wanted | `claude-fable-5-2` | 2.1.321 |
+
+Run `claude update` if the version is older. The command below was smoke-tested with
+`claude-opus-5-6` on 2026-12-21 (Claude Code 2.1.354) and with `claude-fable-5-2` on
+2026-11-09 (2.1.321), both on an existing subscription login. Use full IDs: `opus` and
+`fable` are configurable aliases and can change. Honor a user-requested version or
+provider model ID. Do not configure a fallback model for a consultation.
 
 Create a task-specific temporary directory and put the completed briefing in
 `brief.txt`. Prepend the one-shot advisor preamble from `SKILL.md`: verdict, reasons,
@@ -23,7 +29,7 @@ Set `task_tmp` to that directory's absolute path. Run from it using the shell
 tool's working-directory parameter, with unique output paths per interaction:
 
 ```bash
-claude -p --model claude-fable-5-2 --effort xhigh \
+claude -p --model claude-opus-5-6 --effort xhigh \
   --safe-mode --tools '' \
   --output-format json --no-session-persistence \
   --max-turns 1 --max-budget-usd 1.00 \
@@ -72,10 +78,12 @@ A successful process alone is insufficient. Require a valid JSON result with
 `result`. A budget/turn-limit response, permission failure, malformed response, or
 partial output is not a completed advisory verdict.
 
-Inspect `modelUsage` and any routing diagnostics. The requested Fable model must
-appear. Claude can report ancillary Haiku usage even for a Fable response; do not
+Inspect `modelUsage` and any routing diagnostics. The requested model must
+appear. Claude can report ancillary Haiku usage alongside the verdict; do not
 mistake that alone for a fallback. If another advisory model or a fallback is
-reported, disclose it and do not label that verdict Fable-only. If attribution is
+reported, disclose it and do not credit the verdict to the requested model. This is
+more likely on biology, cybersecurity, cryptography, or LLM-pretraining questions, where
+Opus 5.6's safeguards can redirect a request to an earlier model. If attribution is
 unclear, report the uncertainty instead of inferring the model from the command.
 Provider-triggered fallback can occur even without `--fallback-model`; never retry
 to evade provider routing or safeguards.
@@ -85,10 +93,12 @@ Return the `result` verdict to the parent. Retain `modelUsage`, `num_turns`, and
 estimate, not a verified subscription charge. Do not paste the entire JSON payload
 into the parent conversation when the verdict and a short usage summary suffice.
 
-The 2026-09-07 live advisory smoke test (Fable 5.1) used `--effort xhigh` with a
-synthetic document-sync brief. It returned a 172-word verdict, `is_error: false`, one turn, and
-`claude-fable-5-1` usage. Its reported total cost was $0.062922 including ancillary
-Haiku usage. This verifies CLI invocation and result handling, not a quality benchmark.
+The 2026-12-21 smoke test (Opus 5.6, `--effort xhigh`, synthetic document-sync brief)
+returned a 312-word verdict in one turn, `is_error: false`, with only `claude-opus-5-6`
+in `modelUsage`, at a reported $0.041. The earlier 2026-09-07 test (Fable 5.1, same
+effort and a similar brief) returned 172 words in one turn at a reported $0.063,
+including ancillary Haiku usage. These verify CLI invocation and result handling; they
+are not a quality benchmark.
 
 ## Reconciliation
 
@@ -103,5 +113,5 @@ verdict, and only the new evidence or conflict. It counts within the same cap.
   output handling, authentication differences, and runtime context.
 - [CLI reference](https://code.claude.com/docs/en/cli-reference): command options,
   safe mode, tools, persistence, and invocation limits.
-- [Model configuration](https://code.claude.com/docs/en/model-config): Fable
+- [Model configuration](https://code.claude.com/docs/en/model-config): model
   selection, version requirements, alias resolution, and automatic fallback.

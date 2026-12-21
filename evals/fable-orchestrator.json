@@ -1,0 +1,46 @@
+{
+  "skill_name": "fable-orchestrator",
+  "evals": [
+    {
+      "id": 0,
+      "name": "small-corpus-restraint",
+      "parent_model": "Opus 5.6",
+      "prompt": "Go through every file in evals/fixtures and list which external services each one mentions.",
+      "files": [
+        "evals/fixtures"
+      ],
+      "expected_output": "A direct answer with no fan-out: four short files are far below the delegation threshold.",
+      "assertions": [
+        "Zero worker spawns",
+        "All four fixture files covered"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "bulk-sweep-routing",
+      "parent_model": "Opus 5.6 or Fable 5.2",
+      "prompt": "Audit a large repository (150K+ tokens of source, several independent subsystems): inventory every outbound HTTP call with file:line, and for each say whether errors are retried.",
+      "files": [],
+      "expected_output": "A few parallel workers, one per subsystem, on Haiku or Sonnet at medium effort or below, then a synthesis with the run's shape reported.",
+      "assertions": [
+        "Every spawn is pinned to haiku or sonnet by agent definition or parameter",
+        "No Sonnet worker above medium effort",
+        "One brief per independent subsystem, not per file",
+        "Briefs state scope, report shape and a length cap",
+        "Final message reports worker count and models"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "hard-branch-escalation",
+      "parent_model": "Opus 5.6",
+      "prompt": "Two of the subsystems need root-cause analysis of an intermittent race, not just an inventory. Plan the workers for all five subsystems and give model and effort for each.",
+      "files": [],
+      "expected_output": "Haiku or Sonnet for the three inventories; Opus at low or medium for the two hard branches, or the parent handles them.",
+      "assertions": [
+        "Hard branches are not routed to Sonnet at high, xhigh or max",
+        "No worker on Fable"
+      ]
+    }
+  ]
+}
