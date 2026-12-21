@@ -5,9 +5,11 @@ workers, and Astra 6.3 for justified difficult branches. Check the current nativ
 tool's supported model IDs and effort values before spawning. Use `gpt-6-luna`
 for Luna 6, `gpt-6.1-terra` for Terra 6.1, `gpt-6.2-sol` for Sol 6.2 and
 `gpt-6.3-astra` for Astra 6.3 (worker IDs checked against the Codex CLI 0.155.0
-catalog on 2026-11-19; `gpt-6.3-astra` confirmed by a successful `codex exec` call on
-Codex CLI 0.177.4 on 2026-12-14, not yet as a native sub-agent). A catalog entry is not
-proof of a successful run.
+catalog on 2026-11-19; on 2026-12-14, Codex CLI 0.177.4, eval 6 ran with a
+`gpt-6.3-astra`/high parent and one native `spawn_agent` worker set to
+`gpt-6.3-astra`/high, `fork_turns: "none"`, whose session `turn_context` recorded that
+model and effort and which completed; Terra, Sol and Luna workers were not re-run).
+A catalog entry is not proof of a successful run.
 
 ## Codex native delegation
 
